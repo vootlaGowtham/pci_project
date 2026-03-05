@@ -1,0 +1,42 @@
+.policy-container {
+  display: flex;
+  height: 100vh;
+}
+
+.policy-sidebar {
+  width: 220px;
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.policy-sidebar h2 {
+  margin-bottom: 30px;
+}
+
+.policy-sidebar button {
+  background: none;
+  border: none;
+  color: white;
+  padding: 12px 0;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.policy-sidebar button:hover {
+  background: #334155;
+}
+
+.logout-btn {
+  margin-top: auto;
+  color: #f87171;
+}
+
+.policy-main {
+  flex: 1;
+  padding: 30px;
+  background: #f1f5f9;
+}
