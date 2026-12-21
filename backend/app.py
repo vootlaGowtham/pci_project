@@ -13,6 +13,13 @@ from datetime import datetime, timedelta
 import traceback
 import random
 import string
+import os
+import mysql.connector
+from dotenv import load_dotenv
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 app = Flask(__name__)
 CORS(app)
@@ -25,20 +32,21 @@ jwt = JWTManager(app)
 bcrypt = Bcrypt(app)
 
 
-# DATABASE CONNECTION
-
 def get_db_connection():
     try:
         return mysql.connector.connect(
             host="localhost",
+            port=3306,
             user="root",
             password="Anil@1234",
-            database="pci_db"
+            database="pci_db",
+            connection_timeout=10
         )
+
     except Exception as e:
         print(f"Database connection error: {str(e)}")
         return None
-
+        return None
 # HELPER FUNCTION - Generate Claim Number
 
 def generate_claim_number():
@@ -1584,7 +1592,7 @@ def get_active_policies():
         return jsonify({"message": f"Error fetching policies: {str(e)}"}), 500
 
 # ==============================
-# CUSTOMER DASHBOARD STATS
+# CUSTOMER DASHBOARD STATS        
 # ==============================
 @app.route("/customer-stats", methods=["GET"])
 def customer_stats():
